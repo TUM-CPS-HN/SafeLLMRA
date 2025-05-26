@@ -42,6 +42,7 @@ First, the following OS and software need to be installed:
 - ROS2 Humble
 - Gazebo 11.10.2
 - TurtleBot3
+- check the note in turtlebot3_waffle.zip, and extract the files in the zip file to the specified destination.
 
 Then, the following commands need to be executed to install required dependencies:
 - source /opt/ros/humble/setup.bash
@@ -67,7 +68,6 @@ How to run:
 - source ~/<<"workspace">>/install/setup.bash
 - In the path "src/my_robot_controller/my_robot_controller/LLM_robot_controller.py" write you api key
 - colcon build
-- 
 - Run "export TURTLEBOT3_MODEL=waffle_pi" and " ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py" in a terminal.
 - Then run "ros2 run chat_gpt chat_gpt_service" and "ros2 run my_robot_controller LLM_robot_controller" and "ros2 run my_robot_controller safety_check_nonlinear_reachability" in three terminals.
 
