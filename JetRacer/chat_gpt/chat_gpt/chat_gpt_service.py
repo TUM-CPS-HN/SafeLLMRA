@@ -23,6 +23,7 @@ class ChatGPTServer:
         response = self.get_chat_gpt_response(req.prompt)
         return ChatPromptResponse(response=response)
 
+    # TODO: implement the new local LLM API call here
     def get_chat_gpt_response(self, prompt):
         try:
             response = openai.ChatCompletion.create(
