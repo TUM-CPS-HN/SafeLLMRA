@@ -10,7 +10,7 @@ TRACE=os.environ.get('TRACE'); OBST=os.environ.get('OBST','yield')
 DT=0.1; NP=3; NB=3; H=NP+NB; R_OBS=0.15; R_ROB=0.105; R_C=R_OBS+R_ROB+0.03; D_ACT=2.0; TMAX=25.0; GOAL_D=3.0
 # ---------------- data-driven body-frame model from the Gazebo excitation data
 def fit():
-    a=np.load('/home/claude/gzexp/ex_train.npy'); x,y,yaw,v,w,uv,uw=a[:,1],a[:,2],a[:,3],a[:,4],a[:,5],a[:,6],a[:,7]
+    a=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ex_train.npy')); x,y,yaw,v,w,uv,uw=a[:,1],a[:,2],a[:,3],a[:,4],a[:,5],a[:,6],a[:,7]
     def rel(k,r):
         dx=x[k]-x[r]; dy=y[k]-y[r]; c=np.cos(yaw[r]); s=np.sin(yaw[r]); d=yaw[k]-yaw[r]
         return [c*dx+s*dy,-s*dx+c*dy,np.cos(d),np.sin(d)]
